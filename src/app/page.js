@@ -36,7 +36,7 @@ export default function Home() {
   const visible=useMemo(()=>filter==='All'?projects:projects.filter(p=>p.category.toLowerCase()===filter.toLowerCase()),[filter]);
   const nav=[['Work','#work'],['About','#about'],['Skills','#skills'],['Experience','#experience'],['Contact','#contact']];
   return <main className="portfolio-shell">
-    <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
+    <div className="ambient ambient-one"/><div className="ambient ambient-two"/><div className="ambient ambient-three"/><div className="noise-layer"/>
     <header className="topbar"><a className="brand" href="#home"><span className="brand-mark">P<span>.</span></span><span>PLUTOX<small>DEVELOPER / BUILDER</small></span></a>
       <nav className={menuOpen?'nav-links nav-open':'nav-links'}>{nav.map(([label,href])=><a key={label} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}</nav>
       <a className="top-cta" href="mailto:okeniyihakeem18@gmail.com">Let’s talk <ArrowUpRight size={15}/></a>
@@ -44,14 +44,14 @@ export default function Home() {
     </header>
 
     <section className="hero section-wrap" id="home">
-      <div className="hero-copy"><div className="availability"><span/> AVAILABLE FOR SELECT PROJECTS</div>
+      <motion.div className="hero-copy" initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{duration:.8,ease:[.22,1,.36,1]}}><div className="availability"><span/> AVAILABLE FOR SELECT PROJECTS</div>
         <p className="hero-kicker">HEY, I’M PLUTOX —</p>
         <h1>Building digital<br/><span>experiences</span><br/>that move ideas.</h1>
         <p className="hero-description">Web app developer crafting thoughtful products across full-stack engineering, Web3 and AI. I turn ambitious ideas into useful, working software.</p>
         <div className="hero-actions"><a className="button-primary" href="#work">Explore my work <ArrowUpRight size={17}/></a><a className="button-ghost" href="https://github.com/PLUTOX-DEV" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div>
         <div className="hero-meta"><span><b>2024</b> BUILDING SINCE</span><i/><span><b>12</b> SELECTED PROJECTS</span><i/><span><b>03</b> CORE DOMAINS</span></div>
-      </div>
-      <div className="hero-visual"><div className="visual-grid"/><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="core-glow"><div className="core-logo">P<span>X</span></div></div><div className="float-card card-code"><Terminal size={15}/><span>const idea = build();</span></div><div className="float-card card-stack"><span className="pulse-dot"/> SHIPPING REAL PRODUCTS</div><div className="visual-caption">CREATIVE ENGINEERING<br/>/ EST. 2024</div><span className="visual-index">001 — 012</span></div>
+      </motion.div>
+      <motion.div className="hero-visual" initial={{opacity:0,scale:.88,rotate:-4}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.1,delay:.15,ease:[.16,1,.3,1]}}><div className="visual-grid"/><div className="graphic-ring ring-one"/><div className="graphic-ring ring-two"/><div className="graphic-ring ring-three"/><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="core-glow"><div className="core-logo">P<span>X</span></div></div><span className="graphic-particle particle-one"/><span className="graphic-particle particle-two"/><span className="graphic-particle particle-three"/><span className="graphic-particle particle-four"/><div className="float-card card-code"><Terminal size={15}/><span>const idea = build();</span></div><div className="float-card card-stack"><span className="pulse-dot"/> SHIPPING REAL PRODUCTS</div><div className="visual-caption">CREATIVE ENGINEERING<br/>/ EST. 2024</div><span className="visual-index">001 — 012</span></motion.div>
     </section>
 
     <section className="ticker"><div className="ticker-track"><span>BUILD</span><b>✳</b><span>EXPERIMENT</span><b>✳</b><span>SHIP</span><b>✳</b><span>ITERATE</span><b>✳</b><span>BUILD</span><b>✳</b><span>EXPERIMENT</span><b>✳</b><span>SHIP</span><b>✳</b><span>ITERATE</span><b>✳</b></div></section>
@@ -59,7 +59,7 @@ export default function Home() {
     <section className="section-wrap work-section" id="work"><SectionTitle eyebrow="SELECTED WORK / 2024—2026" title={<>Proof, not just <span>promises.</span></>} copy="A selection of products, platforms and experiments I’ve helped bring to life. Explore the live builds and inspect the work."/>
       <div className="work-toolbar"><div className="work-count"><span>12</span> PROJECTS / PORTFOLIO INDEX</div><div className="filters">{filters.map(f=><button key={f} className={filter===f?'filter active':'filter'} onClick={()=>setFilter(f)}>{f}</button>)}</div></div>
       <div className="project-grid">{visible.map((p,i)=><motion.article className="project-card" key={p.name} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.35,delay:(i%3)*.06}}>
-        <div className="project-art"><div className="art-lines"/><span className="art-number">0{i+1<10?i+1:i+1}</span><span className="art-monogram">{p.name.split(' ').map(w=>w[0]).join('').slice(0,3)}</span><span className="art-category">{p.category.toUpperCase()}</span><a href={p.link} target="_blank" rel="noreferrer" className="project-open" aria-label={'Open '+p.name}><ArrowUpRight/></a></div>
+        <div className="project-art"><div className="art-lines"/><span className="art-number">{String(i+1).padStart(2,"0")}</span><span className="art-monogram">{p.name.split(' ').map(w=>w[0]).join('').slice(0,3)}</span><span className="art-category">{p.category.toUpperCase()}</span><a href={p.link} target="_blank" rel="noreferrer" className="project-open" aria-label={'Open '+p.name}><ArrowUpRight/></a></div>
         <div className="project-info"><div className="project-overline"><span>{p.type}</span><span className={p.status==='Live'?'status-live':'status-review'}>{p.status}</span></div><div className="project-title-row"><h3>{p.name}</h3><span>{p.year}</span></div><p>{p.description}</p><div className="tag-list">{p.stack.map(t=><span key={t}>{t}</span>)}</div><a className="project-link" href={p.link} target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={15}/></a></div>
       </motion.article>)}</div>
       <p className="portfolio-note">Project descriptions reflect known contributions and deployment records. Some older experiments need updated screenshots or deeper verification before being treated as complete case studies.</p>
